@@ -1,33 +1,50 @@
 var crsr = document.querySelector("#cursor")
 var blur = document.querySelector("#cursor-blur")
 
-document.addEventListener("mousemove",function(dets){
-    crsr.style.left = dets.x+"px"
-    crsr.style.top = dets.y+"px"
-     blur.style.left = dets.x - 250 +"px"
-    blur.style.top = dets.y - 250 +"px"
-}
+gsap.set(crsr, { xPercent: -50, yPercent: -50 })
+gsap.set(blur, { xPercent: -50, yPercent: -50 })
 
-)
-var h4all = document.querySelectorAll("#nav h4")
+document.addEventListener("mousemove",function(dets){
+    gsap.to(crsr,{
+        left: dets.x+"px",
+        top: dets.y+"px",
+        duration: 0.2,
+        ease: "power2.out"
+    })
+    gsap.to(blur,{
+        left: dets.x+"px",
+        top: dets.y+"px",
+        duration: 0.7,
+        ease: "power2.out"
+    })
+})
+
+var h4all = document.querySelectorAll("#nav h4, #nav-buttons button")
 h4all.forEach(function(elem){
     elem.addEventListener("mouseenter",function(){
-        crsr.style.scale = 3
-        crsr.style.border = "1px solid #fff"
-        crsr.style.backgroundColor = "transparent"
+        gsap.to(crsr,{
+            scale: 4,
+            backgroundColor: "transparent",
+            boxShadow: "0 0 0 0.5px #ffffff",
+            duration: 0.3,
+            ease: "power2.out"
+        })
     })
     elem.addEventListener("mouseleave",function(){
-        crsr.style.scale = 1
-        crsr.style.border = "0px solid #95c11e"
-        crsr.style.backgroundColor = "#95c11e"
+        gsap.to(crsr,{
+            scale: 1,
+            backgroundColor: "#95c11e",
+            boxShadow: "none",
+            duration: 0.3,
+            ease: "power2.out"
+        })
     })
-}
-)
+})
 
 
 
 gsap.to("#nav",{
-    backgroundColor:"#000",
+    backgroundColor:"#000000",
     duration:0.5,
     height:"110px",
     scrollTrigger:{
@@ -45,10 +62,10 @@ gsap.to("#nav",{
 )
 
 gsap.to("#main",{
-    backgroundColor:"#000",
+    backgroundColor:"#000000",
     scrollTrigger:{
         trigger:"#main",
-        scroll:"body",
+        scroller:"body",
         // markers:true,
         start:"top -30vh",
         end:"top -80vh",
@@ -59,35 +76,29 @@ gsap.to("#main",{
 }
 
 )
-gsap.from("about-us img,#about-us-in",{
+gsap.from("#about-us img,#about-us-in",{
     y:40,
     opacity:0,
     duration:1,
-    // stagger:0.4,
+    immediateRender:true,
     scrollTrigger:{
          trigger:"#about-us",
          scroller:"body",
-        //  markers:true,
-         start:" top 70%",
-         end:"top 65%",
-         scrub:1
-
-
-
+         start:"top 45%",
+         end:"top 25%",
+         scrub:2
     }
-
 }
 )
 gsap.from(".card",{
     scale:0.8,
     opacity:0,
     duration:1,
-    // stagger:0.4,
+    immediateRender:true,
     scrollTrigger:{
          trigger:".card",
          scroller:"body",
-        //  markers:true,
-         start:" top 75%",
+         start:"top 100%",
          end:"top 60%",
          scrub:1
     }

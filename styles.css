@@ -12,6 +12,7 @@
 html, body {
     height: 100%;
     width: 100%;
+    overflow-x: hidden;
 
 }
 *::selection{
@@ -36,7 +37,7 @@ body::-webkit-scrollbar-thumb{
     border-radius: 50%;
     position: fixed;
     z-index: 99;
-   
+    pointer-events: none;
 
 }
 #cursor-blur{
@@ -45,8 +46,9 @@ body::-webkit-scrollbar-thumb{
     background-color: #95c11e3b;
     border-radius: 50%;
     position: fixed;
-   filter: blur(40px);
-   z-index: 9;
+    pointer-events: none;
+    filter: blur(40px);
+    z-index: 9;
 
 }
 
@@ -57,9 +59,9 @@ body::-webkit-scrollbar-thumb{
     
     display: flex;
     align-items: center;
-    padding: 0 125px;
+    padding: 0px 125px 20px 125px;
     justify-content: flex-start;
-    gap: 45px;
+    gap: 48px;
     position: fixed;
     z-index: 99;
 
@@ -70,9 +72,60 @@ body::-webkit-scrollbar-thumb{
     height: 75px;
 }
 #nav h4{
-   font-size: 15px;
-   font-weight: 530;
+   font-size: 16px;
+   font-weight: 700;
+   transition: color 0.3s;
+   color: #fff;
 }
+#nav h4:hover{
+   color: #baec30;
+}
+#nav-buttons{
+    margin-left: auto;
+    gap: 8px;
+    display: flex;
+    height: 55px;
+    width: 400px;
+    border: none;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+#nav-buttons button{
+    height: 100%;
+    width: 100%;
+    padding: 0 20px;
+    border: none;
+    background-color: #000000;
+    color: #ffffff;
+    border: 3px solid #95c11e;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+#nav-buttons button::before{
+    content: "";
+    position: absolute;
+    bottom: -220%;
+    left: -10%;
+    width: 120%;
+    height: 220%;
+    background: linear-gradient(to top ,#95C11E, #95C11E, #95C11E  , #1FA337 , #ADE023, #ADE023);
+    transition: bottom 0.6s ease-in-out;
+    z-index: -1;
+    border-radius: 90px 90px 0px 0px;
+}
+#nav-buttons button:hover::before{
+    bottom: 0;
+}
+#nav-buttons button:hover{
+    color: #000;
+}
+
 video{
     height: 100%;
     width: 100%;
@@ -202,7 +255,7 @@ video{
     width: 100%;
     /* background-color: red; */
     display: flex;
-    padding: 0 50px;
+    padding: 0 50px 1px 50px;
     align-items: center;
     justify-content: space-around;
     position: relative;
@@ -349,7 +402,6 @@ text-align: center;
 #page4{
     height: 30vh;
     width: 100%;
-    /* background-color: red; */
     display: flex;
     align-items: center;
     justify-content: center;
